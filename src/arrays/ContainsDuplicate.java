@@ -1,39 +1,17 @@
-/*
-Problem = Contains Duplicate
-Difficulty = Easy
-Link: https://leetcode.com/problems/contains-duplicate/
-Approach: Brute Force
-Time Complexity: O(n²) - two nested loops
-Space Complexity: O(1) - no extra space
-*/
-
 package arrays;
-
-class Duplicate{
-
-    public Boolean containsDuplicate(int [] nums) {
-
-        for(int i = 0 ; i<nums.length;i++) {
-            for(int j = i+1; j<nums.length;j++) {
-                if(nums[i] == nums[j]) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-
-}
+import java.util.HashSet;
 
 public class ContainsDuplicate {
-    public static void main(String[] args) {
+    public boolean containsDuplicate(int[] nums){
 
-        Duplicate obj = new Duplicate();
-
-        int[] nums = {1 ,2 , 3, 4};
-        System.out.println(obj.containsDuplicate(nums));
-
+        HashSet<Integer> set = new HashSet<>();
+        for(int i = 0 ; i<nums.length; i++) {
+            if (set.contains(nums[i])) {
+                return true;
+            }
+            set.add(nums[i]);
+        }
+        return false;
     }
 }
+
